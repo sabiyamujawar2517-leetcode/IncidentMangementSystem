@@ -1,3 +1,29 @@
+# Infrastructure (always started):
+#   docker compose -f docker/docker-compose.yml up -d
+# Infrastructure + every backend service in containers:
+#   docker compose -f docker/docker-compose.yml --profile apps up -d --build
+#
+# postgres    one server, one database per service (incidentagent_incidents, _catalog, _users),
+#             each created by its service on first start
+# rabbitmq    message broker for integration events. Management UI: http://localhost:15672
+# dashboard   OpenTelemetry traces, metrics and logs from every service. UI: http://localhost:18888
+
+x-dotnet-service: &dotnet-service
+  profiles: [apps]
+  restart: unless-stopped
+  build: &dotnet-build
+    context: ../backend
+    dockerfile: Dockerfile
+
+x-dotnet-env: &dotnet-env
+  ASPNETCORE_ENVIRONMENT: Development
+  OTEL_EXPORTER_OTLP_ENDPOINT: http://dashboard:18889
+
+x-rabbitmq-env: &rabbitmq-env
+  RabbitMq__Host: rabbitmq
+  RabbitMq__Username: incidentagent
+  RabbitMq__Password: ${RABBITMQ_PASSWORD:?Set RABBITMQ_PASSWORD in docker/.env}
+
 services:
   postgres:
     image: postgres:17
@@ -17,5 +43,128 @@ services:
       retries: 10
     restart: unless-stopped
 
+  rabbitmq:
+    image: rabbitmq:4-management
+    container_name: incidentagent-rabbitmq
+    environment:
+      RABBITMQ_DEFAULT_USER: incidentagent
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD:?Set RABBITMQ_PASSWORD in docker/.env}
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    volumes:
+      - rabbitmq-data:/var/lib/rabbitmq
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      timeout: 10s
+      retries: 10
+    restart: unless-stopped
+
+  dashboard:
+    image: mcr.microsoft.com/dotnet/aspire-dashboard:latest
+    container_name: incidentagent-dashboard
+    environment:
+      # Local development only: no login for the UI, no API key for OTLP or the telemetry API.
+      DASHBOARD__FRONTEND__AUTHMODE: Unsecured
+      DASHBOARD__OTLP__AUTHMODE: Unsecured
+      DASHBOARD__API__AUTHMODE: Unsecured
+    ports:
+      - "18888:18888" # UI
+      - "4317:18889"  # OTLP/gRPC, used by services running on the host (dotnet run)
+    restart: unless-stopped
+
+  # ---- Backend services (profile "apps"). Ports match the dotnet run ports, so use one mode or the other. ----
+
+  incidents:
+    <<: *dotnet-service
+    container_name: incidentagent-incidents
+    build:
+      <<: *dotnet-build
+      args:
+        PROJECT: Services/Incidents/IncidentAgent.Incidents.Api/IncidentAgent.Incidents.Api.csproj
+        ASSEMBLY: IncidentAgent.Incidents.Api.dll
+    environment:
+      <<: [*dotnet-env, *rabbitmq-env]
+      ConnectionStrings__Postgres: Host=postgres;Port=5432;Database=incidentagent_incidents;Username=incidentagent;Password=${POSTGRES_PASSWORD}
+      Services__Catalog: http://catalog:8080
+      Services__Users: http://users:8080
+    ports:
+      - "5101:8080"
+    depends_on:
+      postgres: { condition: service_healthy }
+      rabbitmq: { condition: service_healthy }
+
+  catalog:
+    <<: *dotnet-service
+    container_name: incidentagent-catalog
+    build:
+      <<: *dotnet-build
+      args:
+        PROJECT: Services/Catalog/IncidentAgent.Catalog.Api/IncidentAgent.Catalog.Api.csproj
+        ASSEMBLY: IncidentAgent.Catalog.Api.dll
+    environment:
+      <<: *dotnet-env
+      ConnectionStrings__Postgres: Host=postgres;Port=5432;Database=incidentagent_catalog;Username=incidentagent;Password=${POSTGRES_PASSWORD}
+    ports:
+      - "5102:8080"
+    depends_on:
+      postgres: { condition: service_healthy }
+
+  users:
+    <<: *dotnet-service
+    container_name: incidentagent-users
+    build:
+      <<: *dotnet-build
+      args:
+        PROJECT: Services/Users/IncidentAgent.Users.Api/IncidentAgent.Users.Api.csproj
+        ASSEMBLY: IncidentAgent.Users.Api.dll
+    environment:
+      <<: *dotnet-env
+      ConnectionStrings__Postgres: Host=postgres;Port=5432;Database=incidentagent_users;Username=incidentagent;Password=${POSTGRES_PASSWORD}
+    ports:
+      - "5103:8080"
+    depends_on:
+      postgres: { condition: service_healthy }
+
+  notifications:
+    <<: *dotnet-service
+    container_name: incidentagent-notifications
+    build:
+      <<: *dotnet-build
+      args:
+        PROJECT: Services/Notifications/IncidentAgent.Notifications/IncidentAgent.Notifications.csproj
+        ASSEMBLY: IncidentAgent.Notifications.dll
+    environment:
+      <<: [*dotnet-env, *rabbitmq-env]
+      Services__Users: http://users:8080
+    ports:
+      - "5104:8080"
+    depends_on:
+      rabbitmq: { condition: service_healthy }
+
+  gateway:
+    <<: *dotnet-service
+    container_name: incidentagent-gateway
+    build:
+      <<: *dotnet-build
+      args:
+        PROJECT: Gateway/IncidentAgent.Gateway/IncidentAgent.Gateway.csproj
+        ASSEMBLY: IncidentAgent.Gateway.dll
+    environment:
+      <<: *dotnet-env
+      Services__Incidents: http://incidents:8080
+      Services__Catalog: http://catalog:8080
+      Services__Users: http://users:8080
+      Services__Notifications: http://notifications:8080
+    ports:
+      - "5080:8080"
+    depends_on:
+      - incidents
+      - catalog
+      - users
+      - notifications
+
 volumes:
   postgres-data:
+  rabbitmq-data:

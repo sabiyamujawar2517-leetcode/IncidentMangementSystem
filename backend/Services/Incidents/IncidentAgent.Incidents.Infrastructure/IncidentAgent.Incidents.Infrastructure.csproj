@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\IncidentAgent.Incidents.Application\IncidentAgent.Incidents.Application.csproj" />
+    <ProjectReference Include="..\IncidentAgent.Incidents.Domain\IncidentAgent.Incidents.Domain.csproj" />
+    <ProjectReference Include="..\..\..\BuildingBlocks\IncidentAgent.Messaging\IncidentAgent.Messaging.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="MassTransit.EntityFrameworkCore" Version="8.5.13" />
+    <PackageReference Include="Microsoft.Extensions.Caching.Memory" Version="10.0.16" />
+    <PackageReference Include="Microsoft.Extensions.Http" Version="10.0.16" />
+    <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="10.0.4" />
+  </ItemGroup>
+
+</Project>

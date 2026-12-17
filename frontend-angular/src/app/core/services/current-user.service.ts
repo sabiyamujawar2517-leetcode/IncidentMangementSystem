@@ -8,7 +8,7 @@ export function isGuid(value: string | null | undefined): value is string {
 }
 
 /**
- * The API has no authentication and no users endpoint, but create (reporterId), comment (authorId),
+ * The API has no authentication yet (GET /api/users exists in the Users service, but there is no login), and create (reporterId), comment (authorId),
  * "My incidents" (assignedToId) and the optional actorUserId all need a user id.
  * This holds a user id the person enters once; it is stored in localStorage and the API validates it on use.
  */

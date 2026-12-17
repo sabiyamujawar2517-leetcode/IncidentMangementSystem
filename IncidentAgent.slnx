@@ -1,9 +1,28 @@
 <Solution>
-  <Folder Name="/backend/">
-    <Project Path="backend/IncidentAgent.Api/IncidentAgent.Api.csproj" />
-    <Project Path="backend/IncidentAgent.Application/IncidentAgent.Application.csproj" />
-    <Project Path="backend/IncidentAgent.Domain/IncidentAgent.Domain.csproj" />
-    <Project Path="backend/IncidentAgent.Infrastructure/IncidentAgent.Infrastructure.csproj" />
+  <Folder Name="/backend/" />
+  <Folder Name="/backend/BuildingBlocks/">
+    <Project Path="backend/BuildingBlocks/IncidentAgent.Contracts/IncidentAgent.Contracts.csproj" />
+    <Project Path="backend/BuildingBlocks/IncidentAgent.Messaging/IncidentAgent.Messaging.csproj" />
+    <Project Path="backend/BuildingBlocks/IncidentAgent.ServiceDefaults/IncidentAgent.ServiceDefaults.csproj" />
+  </Folder>
+  <Folder Name="/backend/Gateway/">
+    <Project Path="backend/Gateway/IncidentAgent.Gateway/IncidentAgent.Gateway.csproj" />
+  </Folder>
+  <Folder Name="/backend/Services/" />
+  <Folder Name="/backend/Services/Catalog/">
+    <Project Path="backend/Services/Catalog/IncidentAgent.Catalog.Api/IncidentAgent.Catalog.Api.csproj" />
+  </Folder>
+  <Folder Name="/backend/Services/Incidents/">
+    <Project Path="backend/Services/Incidents/IncidentAgent.Incidents.Api/IncidentAgent.Incidents.Api.csproj" />
+    <Project Path="backend/Services/Incidents/IncidentAgent.Incidents.Application/IncidentAgent.Incidents.Application.csproj" />
+    <Project Path="backend/Services/Incidents/IncidentAgent.Incidents.Domain/IncidentAgent.Incidents.Domain.csproj" />
+    <Project Path="backend/Services/Incidents/IncidentAgent.Incidents.Infrastructure/IncidentAgent.Incidents.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/backend/Services/Notifications/">
+    <Project Path="backend/Services/Notifications/IncidentAgent.Notifications/IncidentAgent.Notifications.csproj" />
+  </Folder>
+  <Folder Name="/backend/Services/Users/">
+    <Project Path="backend/Services/Users/IncidentAgent.Users.Api/IncidentAgent.Users.Api.csproj" />
   </Folder>
   <Folder Name="/frontend-blazor/">
     <Project Path="frontend-blazor/IncidentAgent.BlazorUi/IncidentAgent.BlazorUi.csproj" />

@@ -14,7 +14,7 @@
           "skipTests": true
         },
         "@schematics/angular:component": {
-          "skipTests": true
+          "style": "scss"
         },
         "@schematics/angular:directive": {
           "skipTests": true

@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <!--
+    Catalog service: owns incident categories, application services and SLA policies.
+    Small, read-mostly service, so it is one project with Domain / Persistence / Endpoints folders
+    instead of four Clean Architecture projects.
+  -->
+  <PropertyGroup>
+    <UserSecretsId>c7e2f9a4-3b8d-4e1f-a6c5-2d9b7e4f1a02</UserSecretsId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="AspNetCore.HealthChecks.NpgSql" Version="9.0.0" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.15">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+    <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="10.0.4" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\BuildingBlocks\IncidentAgent.ServiceDefaults\IncidentAgent.ServiceDefaults.csproj" />
+  </ItemGroup>
+
+</Project>

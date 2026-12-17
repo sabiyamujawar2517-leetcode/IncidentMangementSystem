@@ -16,7 +16,7 @@ import {
   UpdateIncidentRequest,
 } from '../models/incident.models';
 
-/** Client for /api/incidents (IncidentAgent.Api/Endpoints/IncidentEndpoints.cs). */
+/** Client for /api/incidents. The API gateway forwards these to the Incidents service (IncidentEndpoints.cs). */
 @Injectable({ providedIn: 'root' })
 export class IncidentService {
   private readonly http = inject(HttpClient);

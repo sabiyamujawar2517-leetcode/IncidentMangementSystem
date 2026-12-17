@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- RabbitMQ connection setup shared by the services that publish or consume integration events. -->
+  <ItemGroup>
+    <!-- Stay on MassTransit 8.x: it is Apache-2.0. MassTransit 9 and later need a commercial licence. -->
+    <PackageReference Include="MassTransit.RabbitMQ" Version="8.5.13" />
+  </ItemGroup>
+
+</Project>

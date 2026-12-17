@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\IncidentAgent.Incidents.Domain\IncidentAgent.Incidents.Domain.csproj" />
+    <ProjectReference Include="..\..\..\BuildingBlocks\IncidentAgent.Contracts\IncidentAgent.Contracts.csproj" />
+  </ItemGroup>
+
+</Project>

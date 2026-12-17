@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Integration events exchanged over RabbitMQ. This is the only code services share about each other.
+    Messages are routed by full type name, so do not rename or move these types without versioning them.
+    Only add properties; removing or renaming one breaks consumers that are not redeployed at the same time.
+  -->
+
+</Project>

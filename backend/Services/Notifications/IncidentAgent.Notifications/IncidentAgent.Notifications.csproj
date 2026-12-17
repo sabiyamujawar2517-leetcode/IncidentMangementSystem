@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <!--
+    Notifications service: consumes incident integration events from RabbitMQ and notifies the people involved.
+    It has no database and no public API; it is a web host only so it can expose /health and /health/ready.
+  -->
+  <PropertyGroup>
+    <UserSecretsId>e5b3c8d2-7f1a-4c6e-9a8b-4d2e7f1c6a04</UserSecretsId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\BuildingBlocks\IncidentAgent.Contracts\IncidentAgent.Contracts.csproj" />
+    <ProjectReference Include="..\..\..\BuildingBlocks\IncidentAgent.Messaging\IncidentAgent.Messaging.csproj" />
+    <ProjectReference Include="..\..\..\BuildingBlocks\IncidentAgent.ServiceDefaults\IncidentAgent.ServiceDefaults.csproj" />
+  </ItemGroup>
+
+</Project>
