@@ -4,7 +4,7 @@ import { Observable } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { ApplicationService, Category } from '../models/reference-data.models';
 
-/** Client for the read-only reference data endpoints (ReferenceDataEndpoints.cs). */
+/** Client for the read-only reference data. The API gateway forwards these to the Catalog service (CatalogEndpoints.cs). */
 @Injectable({ providedIn: 'root' })
 export class ReferenceDataService {
   private readonly http = inject(HttpClient);

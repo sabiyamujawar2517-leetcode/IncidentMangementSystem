@@ -1,4 +1,4 @@
-// Mirrors IncidentAgent.Application/ReferenceData/IReferenceDataService.cs (CategoryDto, ServiceDto).
+// Mirrors CategoryDto and ServiceDto in the Catalog service (backend/Services/Catalog/.../Endpoints/CatalogEndpoints.cs).
 
 export interface Category {
   id: string;

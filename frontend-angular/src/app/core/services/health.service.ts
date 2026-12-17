@@ -5,7 +5,7 @@ import { environment } from '../../../environments/environment';
 
 export type ApiHealth = 'checking' | 'online' | 'offline';
 
-/** Liveness probe against GET /health (plain-text "Healthy"). */
+/** Liveness probe against the API gateway GET /health (plain-text "Healthy"). Combined readiness of every service is GET /health/ready. */
 @Injectable({ providedIn: 'root' })
 export class HealthService {
   private readonly http = inject(HttpClient);

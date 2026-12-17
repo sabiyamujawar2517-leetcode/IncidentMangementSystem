@@ -1,4 +1,4 @@
-// Typed mirrors of the DTOs in IncidentAgent.Application/Incidents/IncidentDtos.cs.
+// Typed mirrors of the DTOs in the Incidents service (IncidentAgent.Incidents.Application/Incidents/IncidentDtos.cs).
 // The API serializes enums as strings (JsonStringEnumConverter) and properties as camelCase.
 // DateTime values arrive as ISO-8601 UTC strings.
 
@@ -16,7 +16,7 @@ export const PRIORITY_LABELS: Readonly<Record<Priority, string>> = {
 };
 
 /**
- * Mirrors IncidentAgent.Domain.Rules.IncidentStatusTransitions so the UI only offers valid moves.
+ * Mirrors IncidentAgent.Incidents.Domain.Rules.IncidentStatusTransitions so the UI only offers valid moves.
  * The API stays the authority and answers 409 Conflict for anything else.
  */
 export const STATUS_TRANSITIONS: Readonly<Record<IncidentStatus, readonly IncidentStatus[]>> = {

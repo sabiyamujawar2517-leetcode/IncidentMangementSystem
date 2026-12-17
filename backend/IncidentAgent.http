@@ -1,0 +1,51 @@
+# All requests go through the API gateway, which forwards them to the owning service.
+@IncidentAgent.Api_HostAddress = http://localhost:5080
+
+GET {{IncidentAgent.Api_HostAddress}}/api/hello
+Accept: application/json
+
+###
+
+GET {{IncidentAgent.Api_HostAddress}}/health
+
+###
+
+# Combined readiness: every downstream service (JSON with one entry per service)
+GET {{IncidentAgent.Api_HostAddress}}/health/ready
+
+###
+
+# Catalog service
+GET {{IncidentAgent.Api_HostAddress}}/api/categories
+
+###
+
+GET {{IncidentAgent.Api_HostAddress}}/api/sla-policies
+
+###
+
+# Users service (Admin User has a fixed id from the dev seeder)
+GET {{IncidentAgent.Api_HostAddress}}/api/users
+
+###
+
+GET {{IncidentAgent.Api_HostAddress}}/api/users/a9c4e8b3-1d7f-4a2c-b5e9-3c4d5e6f7a03
+
+###
+
+# Incidents service. Category "Application Error" and service "Payment API" have fixed seed ids.
+POST {{IncidentAgent.Api_HostAddress}}/api/incidents
+Content-Type: application/json
+
+{
+  "title": "Payment API returns 500",
+  "description": "Checkout fails for all card payments",
+  "priority": "P1Critical",
+  "categoryId": "3f1a7c52-9b1e-4d6a-8c3e-1a2b3c4d5e01",
+  "serviceId": "7d2e9a10-4c5b-4f8a-9e6d-2b3c4d5e6f02",
+  "reporterId": "a9c4e8b3-1d7f-4a2c-b5e9-3c4d5e6f7a03"
+}
+
+###
+
+GET {{IncidentAgent.Api_HostAddress}}/api/incidents?page=1&pageSize=10
